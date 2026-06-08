@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadris+ | Connexion & Inscription</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ─── VARIABLES ─────────────────────────────── */
+        :root {
+            --bg: #ffffff;
+            --surface: #fafafa;
+            --text: #111111;
+            --text-muted: #888888;
+            --text-light: #b0b0b0;
+            --accent: #e8826a;
+            --accent-2: #d4587c;
+            --accent-3: #7b6cf6;
+            --blob-1: rgb(222, 174, 155);
+            --blob-2: rgb(231, 171, 166);
+            --blob-3: rgba(23, 62, 133, 0.977);
+            --blob-4: rgb(187, 217, 236);
+            --card-bg: #f5f5f5;
+            --border: rgba(0, 0, 0, 0.07);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f0f13;
+            --surface: #18181f;
+            --text: #f0f0f0;
+            --text-muted: #888888;
+            --text-light: #555;
+            --blob-1: rgba(255, 120, 80, 0.12);
+            --blob-2: rgba(180, 80, 120, 0.12);
+            --blob-3: rgba(100, 140, 255, 0.1);
+            --blob-4: rgba(80, 180, 130, 0.1);
+            --card-bg: #1e1e28;
+            --border: rgba(255, 255, 255, 0.07);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            font-weight: 400;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ─── BLOBS ──────────────────────────────────── */
+        .blob-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob-group-circle {
+            position: absolute;
+            top: -150px;
+            right: -100px;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            overflow: hidden;
+            filter: blur(80px);
+            animation: groupFloat 3s ease-in-out infinite alternate;
+            transform-origin: top right;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .blob-group-circle .blob {
+            filter: blur(40px);
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--blob-1);
+            top: -50px;
+            left: 150px;
+            animation: pulseBlob 8s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: var(--blob-2);
+            bottom: -50px;
+            left: -50px;
+            animation: pulseBlob 10s ease-in-out infinite alternate-reverse;
+        }
+
+        .blob-4 {
+            width: 450px;
+            height: 450px;
+            background: var(--blob-4);
+            bottom: -50px;
+            right: -50px;
+            animation: pulseBlob 12s ease-in-out infinite alternate;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: var(--blob-3);
+            bottom: 30%;
+            left: -80px;
+            filter: blur(80px);
+            animation: blobFloat 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes groupFloat {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(30px, 40px) rotate(15deg);
+            }
+        }
+
+        @keyframes pulseBlob {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+
+            100% {
+                transform: scale(1.05) translate(20px, 20px);
+            }
+        }
+
+        @keyframes blobFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(30px, 40px) scale(1.07);
+            }
+        }
+
+        /* ─── BACK LINK ──────────────────────────────── */
+        .back-home {
+            position: fixed;
+            top: 1.6rem;
+            left: 1.8rem;
+            z-index: 100;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-home:hover {
+            color: var(--text);
+        }
+
+        /* ─── THEME TOGGLE ───────────────────────────── */
+        .theme-btn {
+            position: fixed;
+            top: 1.4rem;
+            right: 1.8rem;
+            z-index: 100;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            padding: 0.4rem 0.5rem;
+            border-radius: 8px;
+            transition: color 0.2s;
+        }
+
+        .theme-btn:hover {
+            color: var(--text);
+        }
+
+        /* ─── AUTH WRAPPER ───────────────────────────── */
+        .auth-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            padding: 1.5rem;
+            animation: fadeUp 0.7s 0.1s both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── CARD ───────────────────────────────────── */
+        .auth-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 2.5rem 2.2rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] .auth-card {
+            background: rgba(24, 24, 31, 0.82);
+        }
+
+        /* ─── BRAND ──────────────────────────────────── */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .auth-brand {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        .auth-brand span {
+            color: var(--accent);
+        }
+
+        .auth-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* ─── TABS ───────────────────────────────────── */
+        .auth-tabs {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 4px;
+            gap: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.6rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .auth-tab.active {
+            background: var(--bg);
+            color: var(--text);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ─── FORM ───────────────────────────────────── */
+        .auth-view {
+            display: none;
+        }
+
+        .auth-view.active {
+            display: block;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232, 130, 106, 0.14);
+            background: var(--bg);
+        }
+
+        /* ─── BUTTON ─────────────────────────────────── */
+        .btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--text);
+            color: var(--bg);
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            margin-top: 0.6rem;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* ─── HIDDEN ─────────────────────────────────── */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ─── RESPONSIVE ─────────────────────────────── */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .back-home {
+                top: 1rem;
+                left: 1rem;
+            }
+
+            .theme-btn {
+                top: 0.8rem;
+                right: 1rem;
+            }
+        }
+
+       .cs-wrap {
+            position: relative;
+            user-select: none;
+        }
+
+        .cs-trigger {
+            width: 100%;
+            padding: .75rem 2.6rem .75rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            font-family: 'Manrope', sans-serif;
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .cs-trigger:hover {
+            border-color: rgba(0, 0, 0, .15);
+        }
+
+        .cs-trigger.open {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232, 130, 106, .14);
+        }
+
+        .cs-arrow {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            transition: transform .2s;
+            color: var(--text-muted);
+        }
+
+        .cs-trigger.open~.cs-arrow {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .cs-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .1);
+            z-index: 50;
+            display: none;
+        }
+
+        [data-theme="dark"] .cs-dropdown {
+            background: rgba(30, 30, 40, .95);
+        }
+
+        .cs-dropdown.open {
+            display: block;
+            animation: ddFade .18s ease;
+        }
+
+        @keyframes ddFade {
+            from {
+                opacity: 0;
+                transform: translateY(-6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .cs-option {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .75rem 1rem;
+            font-size: .86rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text);
+            transition: background .15s;
+        }
+
+        .cs-option:not(:last-child) {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cs-option:hover {
+            background: var(--card-bg);
+        }
+
+        .cs-option.selected {
+            color: var(--accent);
+        }
+
+        .cs-option.selected .cs-check {
+            opacity: 1;
+        }
+
+        .cs-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .ic-student {
+            background: rgba(123, 108, 246, .12);
+        }
+
+        .ic-teacher {
+            background: rgba(232, 130, 106, .12);
+        }
+
+        .ic-school {
+            background: rgba(77, 184, 160, .12);
+        }
+
+        .cs-opt-text {
+            flex: 1;
+            line-height: 1.2;
+        }
+
+        .cs-opt-sub {
+            font-size: .72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .cs-check {
+            font-size: .85rem;
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity .15s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Blobs -->
+    <div class="blob-container">
+        <div class="blob-group-circle">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-4"></div>
+        </div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <a href="index.html" class="back-home">← Accueil</a>
+    <button class="theme-btn" id="theme-btn" title="Changer le thème">🌙</button>
+
+    <!-- Auth Card -->
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="hero-badge"><span class="dot"></span> Espace académique</div>
+            <div class="auth-brand">Tadris<span>+</span></div>
+            <p class="auth-sub">Accédez à votre espace de travail</p>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-target="login-view">Connexion</div>
+                <div class="auth-tab" data-target="register-view">Inscription</div>
+            </div>
+
+            <!-- Login -->
+            <div id="login-view" class="auth-view active">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Email institutionnel</label>
+                        <input type="email" id="email" required placeholder="nom@ecole.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-submit">Se connecter</button>
+                </form>
+            </div>
+
+            <!-- Register -->
+            <div id="register-view" class="auth-view hidden">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" id="name" required placeholder="Jean Dupont">
+                    </div>
+                    <div class="form-group">
+                        <label>Email institutionnel</label>
+                        <input type="email" id="reg-email" required placeholder="nom@ecole.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="reg-password" required placeholder="••••••••">
+                    </div>
+                    <!-- HTML — replace the old form-group select -->
+<div class="form-group">
+    <label>Type de compte</label>
+    <div class="cs-wrap" id="cs">
+        <div class="cs-trigger" id="cs-trigger">
+            <div class="cs-icon ic-student">🎓</div>
+            <span id="cs-label">Étudiant</span>
+        </div>
+        <svg class="cs-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="cs-dropdown" id="cs-dropdown">
+            <div class="cs-option selected" data-value="student" data-label="Étudiant" data-icon="🎓" data-ic="ic-student">
+                <div class="cs-icon ic-student">🎓</div>
+                <div class="cs-opt-text">Étudiant <div class="cs-opt-sub">Accès aux cours & devoirs</div></div>
+                <span class="cs-check">✓</span>
+            </div>
+            <div class="cs-option" data-value="teacher" data-label="Enseignant" data-icon="📚" data-ic="ic-teacher">
+                <div class="cs-icon ic-teacher">📚</div>
+                <div class="cs-opt-text">Enseignant <div class="cs-opt-sub">Gestion des classes & notes</div></div>
+                <span class="cs-check">✓</span>
+            </div>
+            <div class="cs-option" data-value="school" data-label="Administrateur scolaire" data-icon="🏫" data-ic="ic-school">
+                <div class="cs-icon ic-school">🏫</div>
+                <div class="cs-opt-text">Administrateur scolaire <div class="cs-opt-sub">Gestion complète de l'établissement</div></div>
+                <span class="cs-check">✓</span>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="role" value="student">
+</div>
+                    <button type="submit" class="btn-submit">Créer un compte</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Tabs
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.auth-view').forEach(v => {
+                    v.classList.remove('active');
+                    v.classList.add('hidden');
+                });
+                tab.classList.add('active');
+                const target = document.getElementById(tab.dataset.target);
+                target.classList.remove('hidden');
+                target.classList.add('active');
+            });
+        });
+
+        // URL param: ?mode=register
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'register') {
+            document.querySelector('.auth-tab[data-target="register-view"]').click();
+        }
+
+        // Theme
+        const themeBtn = document.getElementById('theme-btn');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+        // JS — add before </body>
+const cs = document.getElementById('cs');
+const csTrigger = document.getElementById('cs-trigger');
+const csDropdown = document.getElementById('cs-dropdown');
+const csLabel = document.getElementById('cs-label');
+const roleInput = document.getElementById('role');
+
+csTrigger.addEventListener('click', () => {
+    const open = csDropdown.classList.toggle('open');
+    csTrigger.classList.toggle('open', open);
+});
+
+csDropdown.querySelectorAll('.cs-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+        csDropdown.querySelectorAll('.cs-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        csLabel.textContent = opt.dataset.label;
+        csTrigger.querySelector('.cs-icon').className = 'cs-icon ' + opt.dataset.ic;
+        csTrigger.querySelector('.cs-icon').textContent = opt.dataset.icon;
+        roleInput.value = opt.dataset.value;
+        csDropdown.classList.remove('open');
+        csTrigger.classList.remove('open');
+    });
+});
+
+document.addEventListener('click', e => {
+    if (!cs.contains(e.target)) {
+        csDropdown.classList.remove('open');
+        csTrigger.classList.remove('open');
+    }
+});
+    </script>
+</body>
+
+</html>

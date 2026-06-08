@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadris+ | AI Planning</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aiPlannerDashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="ai-planner-page">
+    <div class="planner-shell">
+        <header class="planner-topbar">
+            <div>
+                <p class="planner-eyebrow">Tadris+ AI Séance Planner</p>
+                <h1>Planifier, générer et valider les séances plus vite.</h1>
+                <p class="planner-subtitle">Un espace de travail simple pour tester les sessions, lancer la génération Gemini et valider les plans pour chaque module.</p>
+                <p class="planner-access-note">Access is reserved for teachers only.</p>
+            </div>
+            <div class="planner-badges">
+                <span class="planner-badge">Gemini ready</span>
+                <span class="planner-badge planner-badge-soft">Express + MongoDB</span>
+            </div>
+        </header>
+
+        <main class="planner-grid">
+            <section class="planner-card planner-card-large">
+                <div class="card-heading">
+                    <h2>Planning Sessions</h2>
+                    <p>Sessions récentes chargées depuis l’API.</p>
+                </div>
+                <ul id="session-list" class="session-list">
+                    <!-- Sessions will be dynamically loaded here -->
+                </ul>
+            </section>
+
+            <section class="planner-card">
+                <div class="card-heading">
+                    <h2>Create Planning Session</h2>
+                    <p>Prépare une nouvelle session avant de générer le plan.</p>
+                </div>
+                <form id="create-session-form" class="planner-form">
+                    <label for="module-id">Module ID</label>
+                    <input type="text" id="module-id" name="module-id" placeholder="64f..." required>
+
+                    <label for="total-hours">Total Hours</label>
+                    <input type="number" id="total-hours" name="total-hours" min="1" step="1" placeholder="24" required>
+
+                    <label for="session-duration">Session Duration</label>
+                    <input type="number" id="session-duration" name="session-duration" min="1" step="1" placeholder="2" required>
+
+                    <button type="submit" class="btn-primary planner-button">Create Session</button>
+                </form>
+            </section>
+
+            <section class="planner-card">
+                <div class="card-heading">
+                    <h2>Validate Planning Session</h2>
+                    <p>Marque une session comme validée et finalise son planning.</p>
+                </div>
+                <form id="validate-session-form" class="planner-form">
+                    <label for="session-id">Session ID</label>
+                    <input type="text" id="session-id" name="session-id" placeholder="66a..." required>
+
+                    <button type="submit" class="btn-outline planner-button">Validate Session</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/aiPlannerDashboard.js"></script>
+</body>
+</html>

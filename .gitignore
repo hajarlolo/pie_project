@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables - NEVER commit these
+.env
+
+# Uploaded files - use Supabase Storage instead
+uploads/
+
+# Temporary files
+temp_parse.js
+temp_parse2.js
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Optional: lock file (some teams commit this, your call)
+# package-lock.json

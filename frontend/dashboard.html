@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tadris+ | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aiPlannerDashboard.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Navbar (profile + sign out only) -->
+    <nav role="navigation" aria-label="Main navigation" class="dashboard-nav">
+        <div class="dashboard-nav-left">
+            <button id="sidebar-toggle" class="sidebar-toggle" type="button"
+                aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+                <span class="sidebar-toggle-bar"></span>
+                <span class="sidebar-toggle-bar"></span>
+                <span class="sidebar-toggle-bar"></span>
+            </button>
+            <div class="nav-brand">Tadris<span>+</span></div>
+        </div>
+        <div class="dashboard-nav-info">
+
+            <div class="avatar" id="nav-avatar"
+                style="width:36px;height:36px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;">
+                <span id="nav-avatar-text">U</span>
+                <img id="nav-avatar-img" src="" class="hidden" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="user-summary">
+                <span id="nav-name" class="user-name">Loading...</span>
+            </div>
+
+            <button id="logout-btn" class="btn btn-outline btn-small">Sign Out</button>
+            <button id="theme-toggle" class="theme-switch" type="button" aria-label="Toggle theme">🌙</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+
+        <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- Sidebar -->
+        <aside id="app-sidebar" class="sidebar" aria-label="Sidebar navigation">
+            <ul id="sidebar-menu" class="nav-menu">
+                <!-- Sidebar injected via JS -->
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+
+            <!-- Loading Indicator -->
+            <div id="global-loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Loading application data...</p>
+            </div>
+
+            <div id="sections-container">
+
+                <!-- 1. DASHBOARD OVERVIEW SECTION -->
+                <section id="sec-dashboard" class="section active">
+                    <div class="section-header">
+                        <h2>Analytics Overview</h2>
+
+                    </div>
+
+                    <div class="stats-grid" id="dashboard-stats">
+                        <!-- Stats rendered here -->
+                    </div>
+                </section>
+
+                <!-- 2. SUBJECTS SECTION -->
+                <section id="sec-subjects" class="section">
+                    <h2>Academic Subjects</h2>
+                    <div id="student-subject-add-container" class="card mb-2">
+                        <form id="form-subject" class="inline-form">
+                            <div class="form-group">
+                                <label>Subject Name</label>
+                                <input type="text" id="subject-name" required placeholder="e.g. Mathematics">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">Add
+                                Subject</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <ul id="list-subjects" class="list grid-list"></ul>
+                    </div>
+                </section>
+
+                <!-- SUBJECT WORKSPACE SECTION -->
+                <section id="sec-subject-workspace" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-subjects')">← Back to
+                            Subjects</button>
+                        <h2 id="workspace-title" style="margin-bottom: 0; font-size: 1.45rem;">Subject Workspace</h2>
+                    </div>
+
+                    <div class="ai-workspace-layout">
+                        <!-- Left Panel: Module Info & Resources -->
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="card">
+                                <h3 id="workspace-module-name"
+                                    style="color: var(--accent); margin-bottom: 0.5rem; font-size: 1.15rem;">Module Info
+                                </h3>
+                                <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">Teacher: <span
+                                        id="workspace-teacher-name" class="text-muted">-</span></p>
+                                <hr style="margin: 0.75rem 0;">
+                                <p id="workspace-module-desc" style="font-size: 0.9rem; line-height: 1.5;"
+                                    class="text-muted">No description available for this module.</p>
+                            </div>
+
+                            <div class="card">
+                                <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem;">Course Supports & Files</h3>
+                                <p class="text-muted mb-1" style="font-size: 0.8rem;">Official materials published by
+                                    the teacher.</p>
+                                <ul id="workspace-resources-list-items" class="list" style="gap: 8px;">
+                                    <li class="empty-state"
+                                        style="font-size: 0.85rem; padding: 0.75rem; border: none; background: none;">No
+                                        official support files uploaded yet.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: AI Tutor Chat -->
+                        <div class="chat-container">
+                            <div class="chat-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span style="font-size: 1.35rem;">🤖</span>
+                                    <div>
+                                        <h4 style="font-size: 0.9rem; font-weight: 700;">AI Subject Tutor</h4>
+                                        <p style="font-size: 0.7rem; color: var(--text-muted);">Formative helper &
+                                            course explainer</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-small" onclick="clearTutorChat()"
+                                    style="font-size: 0.75rem; padding: 0.3rem 0.7rem;">Clear Chat</button>
+                            </div>
+                            <div id="tutor-chat-messages" class="chat-messages">
+                                <div class="chat-message ai">
+                                    Hello! I am your AI Subject Tutor. Ask me any questions about this module, concepts,
+                                    or terms covered in your course material.
+                                </div>
+                            </div>
+                            <form id="form-tutor-chat" class="chat-input-area" onsubmit="sendTutorQuestion(event)">
+                                <input type="text" id="tutor-chat-input"
+                                    placeholder="Ask a question about the course..." required autocomplete="off">
+                                <button type="submit" class="btn btn-primary"
+                                    style="padding: 0.6rem 1.2rem; border-radius: 100px;">Send</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HOMEWORK DETAILS PAGE SECTION -->
+                <section id="sec-homework-details" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-tasks')">← Back to
+                            Homework</button>
+                        <h2 id="hw-details-title" style="margin-bottom: 0; font-size: 1.45rem;">Homework Details</h2>
+                    </div>
+
+                    <div class="ai-workspace-layout" style="grid-template-columns: 1.5fr 1fr;">
+                        <!-- Left Panel: Instructions, Upload & Analysis Feedback -->
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="card">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 0.75rem; gap: 10px;">
+                                    <h3 id="hw-details-name" style="color: var(--accent); font-size: 1.25rem;">Final
+                                        Project Report</h3>
+                                    <span id="hw-details-module" class="badge badge-pending">Web Development</span>
+                                </div>
+                                <div
+                                    style="display: flex; gap: 12px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 1rem; flex-wrap: wrap;">
+                                    <span>Teacher: <span id="hw-details-teacher">-</span></span>
+                                    <span>Deadline: <span id="hw-details-deadline"
+                                            style="color: var(--danger);">-</span></span>
+                                </div>
+                                <hr style="margin: 0.75rem 0;">
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Instructions
+                                </h4>
+                                <p id="hw-details-instructions"
+                                    style="font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap;"
+                                    class="text-muted">No instructions provided.</p>
+
+                                <div id="hw-details-attachments-div" style="margin-top: 1rem;" class="hidden">
+                                    <h4 style="font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem;">Attachments
+                                    </h4>
+                                    <div id="hw-details-attachments-list"></div>
+                                </div>
+                            </div>
+
+                            <!-- Formative Coach Feedback section -->
+                            <div id="hw-coach-feedback-section" class="card hidden">
+                                <h3
+                                    style="color: var(--accent-3); display: flex; align-items: center; gap: 8px; font-size: 1.15rem;">
+                                    <span>🤖</span> Formative AI Feedback
+                                </h3>
+                                <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 1rem;">This is a learning
+                                    coach. No grades, scores, or rankings are assigned.</p>
+
+                                <div class="feedback-grid">
+                                    <div class="feedback-card strengths">
+                                        <h4 style="color: var(--success);">💪 Strengths</h4>
+                                        <ul id="coach-strengths"></ul>
+                                    </div>
+                                    <div class="feedback-card missing">
+                                        <h4 style="color: var(--warning);">⚠️ Missing Concepts</h4>
+                                        <ul id="coach-missing"></ul>
+                                    </div>
+                                    <div class="feedback-card clarification">
+                                        <h4 style="color: var(--accent-3);">🔍 Clarification Needed</h4>
+                                        <ul id="coach-clarification"></ul>
+                                    </div>
+                                    <div class="feedback-card recommendations">
+                                        <h4 style="color: var(--accent);">🚀 Recommendations</h4>
+                                        <ul id="coach-recommendations"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Submit & Coach Control -->
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="card"
+                                style="border: 2px dashed rgba(123, 108, 246, 0.35); background: rgba(123, 108, 246, 0.02);">
+                                <h3
+                                    style="color: var(--accent-3); font-size: 1.05rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;">
+                                    <span>🤖</span> AI Homework Coach
+                                </h3>
+                                <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 1rem; line-height: 1.4;">
+                                    Upload your homework draft (.txt or .pdf) to receive educational feedback from the
+                                    AI coach before final submission.</p>
+
+                                <form id="form-hw-coach" onsubmit="analyzeHomeworkDraft(event)" class="stack-form">
+                                    <div class="form-group">
+                                        <label>Draft File</label>
+                                        <input type="file" id="hw-coach-file" accept=".pdf,.txt" required
+                                            style="padding: 0.5rem; background: white; border: 1.5px solid var(--border); border-radius: var(--radius-md);">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Questions / Note for Coach</label>
+                                        <textarea id="hw-coach-comment" rows="3"
+                                            style="width: 100%; font: inherit; padding: 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: white; color: var(--text);"
+                                            placeholder="e.g. Can you review if my explanation of variables is correct?"></textarea>
+                                    </div>
+                                    <button type="submit" id="btn-hw-coach-analyze" class="btn btn-accent btn-block"
+                                        style="background: var(--accent-3);">Analyze with AI Coach</button>
+                                </form>
+                            </div>
+
+                            <div class="card">
+                                <h3 style="font-size: 1.05rem; margin-bottom: 0.5rem;">Final Submission</h3>
+                                <p class="text-muted"
+                                    style="font-size: 0.8rem; margin-bottom: 1.25rem; line-height: 1.4;">When you are
+                                    satisfied with your draft, submit your homework to your teacher using the button
+                                    below.</p>
+                                <button id="btn-hw-final-submit" class="btn btn-primary btn-block">📤 Submit
+                                    Homework</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GENERAL ASSISTANT SECTION -->
+                <section id="sec-general-assistant" class="section">
+                    <h2>AI Assistant</h2>
+                    <p class="text-muted mb-2">Ask any academic, explanation, technology, or productivity question.</p>
+
+                    <div class="chat-container" style="max-width: 800px; margin: 0 auto; height: 500px;">
+                        <div class="chat-header">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 1.35rem;">✨</span>
+                                <div>
+                                    <h4 style="font-size: 0.9rem; font-weight: 700;">General AI Assistant</h4>
+                                    <p style="font-size: 0.7rem; color: var(--text-muted);">Independent academic
+                                        companion</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-small" onclick="clearGeneralChat()"
+                                style="font-size: 0.75rem; padding: 0.3rem 0.7rem;">Clear Chat</button>
+                        </div>
+                        <div id="general-chat-messages" class="chat-messages">
+                            <div class="chat-message ai">
+                                Hello! I am your general-purpose academic assistant. I am here to help both students and
+                                teachers with guidance, explanations, productivity, or any educational questions. How
+                                can I help you today?
+                            </div>
+                        </div>
+                        <form id="form-general-chat" class="chat-input-area" onsubmit="sendGeneralQuestion(event)">
+                            <input type="text" id="general-chat-input" placeholder="Ask anything..." required
+                                autocomplete="off">
+                            <button type="submit" class="btn btn-primary"
+                                style="padding: 0.6rem 1.2rem; border-radius: 100px;">Send</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 3. TASKS SECTION -->
+                <section id="sec-tasks" class="section">
+                    <h2>Study Planner</h2>
+                    <div class="card mb-2">
+                        <form id="form-task" class="inline-form">
+                            <div class="form-group">
+                                <label>Task Title</label>
+                                <input type="text" id="task-title" required placeholder="What needs to be done?">
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select id="task-subject" required>
+                                    <option value="" disabled selected>Select Subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Due Date</label>
+                                <input type="date" id="task-date" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">Create
+                                Task</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="filter-controls">
+                            <button class="filter-btn active" data-filter="all">All Items</button>
+                            <button class="filter-btn" data-filter="pending">Pending</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Status</th>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Due Date</th>
+                                        <th>Teacher</th>
+                                        <th style="text-align:center;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-tasks">
+                                    <tr class="empty-row">
+                                        <td colspan="6" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                            No items to show.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. EXAMS SECTION (Student Personal Tracking) -->
+                <section id="sec-exams" class="section">
+                    <h2>Exam Schedule</h2>
+                    <div class="card mb-2">
+                        <form id="form-personal-exam" class="inline-form">
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select id="personal-exam-subject" required>
+                                    <option value="" disabled selected>Select Subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Exam Date</label>
+                                <input type="date" id="personal-exam-date" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem;">Add Personal
+                                Reminder</button>
+                        </form>
+                    </div>
+                    <div class="card mb-2">
+                        <h3>Your Personal Calendar</h3>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Exam Date</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-personal-exams">
+                                    <tr class="empty-row">
+                                        <td colspan="3" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                            No scheduled personal exams.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Official Institutional Exams</h3>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Description</th>
+                                        <th>Teacher</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-exams">
+                                    <tr class="empty-row">
+                                        <td colspan="5" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                            No official exams scheduled.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. RECOMMENDATIONS SECTION -->
+                <section id="sec-recommendations" class="section">
+                    <h2>Intelligent Recommendations</h2>
+                    <div class="recommendation-card mb-2">
+                        <div class="rec-header">DAILY FOCUS</div>
+                        <h3 id="rec-focus">Scanning performance...</h3>
+                        <p id="rec-reason" class="rec-reason">Our AI is analyzing your study patterns.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Critical Subjects</h3>
+                        <p class="text-muted mb-1">Items that need immediate attention based on your schedule.</p>
+                        <ul id="list-weak-subjects" class="list"></ul>
+                    </div>
+                </section>
+
+                <!-- 6. RESOURCES SECTION -->
+                <section id="sec-resources" class="section">
+                    <h2>Learning Resources</h2>
+
+                    <div id="teacher-upload-panel" class="card hidden mb-2">
+                        <h3>Publish Materials</h3>
+                        <form id="form-resource" class="stack-form mt-1">
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" id="res-title" required placeholder="Material Title">
+                            </div>
+                            <div class="form-group">
+                                <label>Subject Reference</label>
+                                <input type="text" id="res-subject" required placeholder="e.g. Physics">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" id="res-desc" required placeholder="What is this material about?">
+                            </div>
+                            <div class="form-group">
+                                <label>Document Link</label>
+                                <input type="url" id="res-url" required placeholder="https://drive.google.com/...">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Publish to Students</button>
+                        </form>
+                    </div>
+
+                    <div id="resources-explorer">
+                        <h3>Official Curriculum</h3>
+                        <div class="table-wrapper mb-2">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Description</th>
+                                        <th>Teacher</th>
+                                        <th style="text-align:center;">Resource</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-student-resources">
+                                    <tr class="empty-row">
+                                        <td colspan="5" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                            No learning resources available yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr class="mb-2">
+                        <h3>Supplementary Materials</h3>
+                        <div class="resource-grid" id="list-resources"></div>
+                    </div>
+                </section>
+
+
+                <!-- SCHOOL ADMIN -->
+                <section id="sec-school-dashboard" class="section">
+                    <h2>Administration Hub</h2>
+                    <div class="stats-grid" id="school-stats"></div>
+                </section>
+
+                <section id="sec-school-teachers" class="section">
+                    <div class="section-header">
+                        <h2>Faculty Members</h2>
+                        <button class="btn btn-primary" onclick="openSchoolUserModal('teacher')">+ Onboard
+                            Teacher</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher Name</th>
+                                        <th>Email</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="school-list-teachers">
+                                    <tr class="empty-row">
+                                        <td colspan="3"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            teachers assigned yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-school-students" class="section">
+                    <div class="section-header">
+                        <h2>Student Directory</h2>
+                        <button class="btn btn-primary" onclick="openSchoolUserModal('student')">+ Enroll
+                            Student</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Email</th>
+                                        <th>Assigned Group</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="school-list-students">
+                                    <tr class="empty-row">
+                                        <td colspan="4"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            students enrolled yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FACULTY ASSIGNMENTS FULL PAGE -->
+                <section id="sec-faculty-assignments-full" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-school-hierarchy')">←
+                            Back</button>
+                        <h2 style="margin-bottom: 0;">All Faculty Assignments</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module Name</th>
+                                        <th>Teacher Name</th>
+                                        <th>Group Name</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-assignments-table">
+                                    <tr class="empty-row">
+                                        <td colspan="4"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            assignments yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-school-hierarchy" class="section">
+                    <h2>Academic Hierarchy</h2>
+
+                    <!-- FILIERES SECTION -->
+                    <div class="hierarchy-section mb-2">
+                        <div class="hierarchy-header">
+                            <h3>Filieres (Programs)</h3>
+                            <button class="btn btn-outline btn-small" onclick="switchSection('sec-filieres-full')">→ See
+                                All</button>
+                        </div>
+
+                        <div class="card">
+                            <form id="form-filiere" class="mb-2">
+                                <div style="display: flex; gap: 0.75rem;">
+                                    <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Specialization
+                                            Name</label>
+                                        <input type="text" id="filiere-name" required
+                                            placeholder="e.g. Computer Science">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"
+                                        style="margin-top: 1.5rem; white-space: nowrap;">Add Filiere</button>
+                                </div>
+                            </form>
+                            <div id="list-filieres-preview" class="hierarchy-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- MODULES SECTION -->
+                    <div class="hierarchy-section mb-2">
+                        <div class="hierarchy-header">
+                            <h3>Modules (Courses)</h3>
+                            <button class="btn btn-outline btn-small" onclick="switchSection('sec-modules-full')">→ See
+                                All</button>
+                        </div>
+
+                        <div class="card">
+                            <form id="form-module" class="mb-2">
+                                <div
+                                    style="display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 0.75rem; align-items: flex-end;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Module Name</label>
+                                        <input type="text" id="module-name" required placeholder="e.g. Web Development">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Filiere</label>
+                                        <select id="module-filiere" required>
+                                            <option value="" disabled selected>Select Filiere</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Add Module</button>
+                                </div>
+                                <div class="form-group mb-1">
+                                    <label style="font-size: 0.85rem; color: var(--text-muted);">Module Description
+                                        (Optional)</label>
+                                    <textarea id="module-description" rows="2"
+                                        placeholder="Brief description of the module content..."></textarea>
+                                </div>
+                            </form>
+                            <div id="list-modules-preview" class="hierarchy-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- GROUPS SECTION -->
+                    <div class="hierarchy-section">
+                        <div class="hierarchy-header">
+                            <h3>Groups (Classes)</h3>
+                            <button class="btn btn-outline btn-small" onclick="switchSection('sec-groups-full')">→ See
+                                All</button>
+                        </div>
+
+                        <div class="card mb-2">
+                            <h4 style="margin-bottom: 1rem;">Create New Group</h4>
+                            <form id="form-group" class="mb-2">
+                                <div
+                                    style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; align-items: flex-end;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Group Name</label>
+                                        <input type="text" id="group-name" required placeholder="e.g. Group A - Year 1">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Filiere</label>
+                                        <select id="group-filiere" required>
+                                            <option value="" disabled selected>Select Filiere</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Create Group</button>
+                                </div>
+                            </form>
+                            <div id="list-groups-preview" class="hierarchy-preview"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="hierarchy-header">
+                                <h4 style="margin-bottom: 0;">Faculty Assignments</h4>
+                                <button class="btn btn-outline btn-small"
+                                    onclick="switchSection('sec-faculty-assignments-full')">→ See All</button>
+                            </div>
+                            <p class="text-muted mb-2">Map teachers to groups and their respective modules.</p>
+                            <form id="form-assignment" class="mb-2">
+                                <div
+                                    style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 0.75rem; align-items: flex-end;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Teacher</label>
+                                        <select id="assign-teacher" required>
+                                            <option value="" disabled selected>Select Teacher</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Group</label>
+                                        <select id="assign-group" required>
+                                            <option value="" disabled selected>Select Group</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label style="font-size: 0.85rem; color: var(--text-muted);">Module</label>
+                                        <select id="assign-module" required>
+                                            <option value="" disabled selected>Select Module</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Assign</button>
+                                </div>
+                            </form>
+                            <div id="list-assignments-preview" class="hierarchy-preview"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FILIERES FULL PAGE -->
+                <section id="sec-filieres-full" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-school-hierarchy')">←
+                            Back</button>
+                        <h2 style="margin-bottom: 0;">All Filieres</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Filiere Name</th>
+                                        <th>Number of Groups</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-filieres-table">
+                                    <tr class="empty-row">
+                                        <td colspan="3"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            filieres yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULES FULL PAGE -->
+                <section id="sec-modules-full" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-school-hierarchy')">←
+                            Back</button>
+                        <h2 style="margin-bottom: 0;">All Modules</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module Name</th>
+                                        <th>Filiere</th>
+                                        <th>Description</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-modules-table">
+                                    <tr class="empty-row">
+                                        <td colspan="4"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            modules yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GROUPS FULL PAGE -->
+                <section id="sec-groups-full" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-school-hierarchy')">←
+                            Back</button>
+                        <h2 style="margin-bottom: 0;">All Groups</h2>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Group Name</th>
+                                        <th>Filiere</th>
+                                        <th>Number of Students</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-groups-table">
+                                    <tr class="empty-row">
+                                        <td colspan="4"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            groups yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GROUP DETAILS PAGE -->
+                <section id="sec-group-details-admin" class="section">
+                    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-groups-full')">←
+                            Back</button>
+                        <h2 id="admin-group-detail-title" style="margin-bottom: 0;">Group Details</h2>
+                    </div>
+
+                    <!-- Students Table -->
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom: 1rem;">Students in Group</h3>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Email</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-group-students-table">
+                                    <tr class="empty-row">
+                                        <td colspan="2"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            students in this group</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Modules & Teachers Table -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Assigned Modules & Teachers</h3>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module Name</th>
+                                        <th>Teacher</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-group-modules-table">
+                                    <tr class="empty-row">
+                                        <td colspan="2"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            modules assigned</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODAL -->
+                <div id="school-modal-overlay" class="loader-container hidden"
+                    style="background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
+                    <div class="card" style="width: 95%; max-width: 450px; position:relative;">
+                        <button class="btn btn-outline"
+                            style="position:absolute; top: 1rem; right: 1rem; padding: 0.5rem; border-radius: 50%; width: 35px; height: 35px;"
+                            onclick="closeSchoolModal()">✕</button>
+                        <h3 id="school-modal-title" style="margin-bottom:1.5rem;">User Enrollment</h3>
+                        <form id="form-school-user" class="stack-form">
+                            <input type="hidden" id="school-modal-role">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="school-modal-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Institutional Email</label>
+                                <input type="email" id="school-modal-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Temporary Password</label>
+                                <input type="password" id="school-modal-password" required>
+                            </div>
+                            <div class="form-group hidden" id="school-modal-group-container">
+                                <label>Assigned Group</label>
+                                <select id="school-modal-group">
+                                    <option value="" selected>No Group Assigned</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Finalize Enrollment</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- PROFILE -->
+                <section id="sec-profile" class="section">
+                    <h2>Personal Profile Settings</h2>
+                    <div class="profile-grid-container">
+                        <!-- Left Sidebar Column: Photo and Meta Info -->
+                        <div class="profile-sidebar-card">
+                            <div class="profile-photo-wrapper"
+                                onclick="document.getElementById('prof-photo-file-input').click()">
+                                <img id="prof-avatar-img" class="profile-avatar-img hidden" src="" alt="Profile Image">
+                                <div id="prof-avatar-placeholder" class="profile-avatar-placeholder">U</div>
+                                <div class="profile-avatar-overlay">CHANGE PHOTO</div>
+                            </div>
+                            <input type="file" id="prof-photo-file-input" class="hidden" accept="image/*">
+
+                            <h3 id="prof-sidebar-name-h" class="profile-sidebar-name">Name</h3>
+                            <p id="prof-sidebar-email-p" class="profile-sidebar-email">email@example.com</p>
+                            <span id="prof-role-badge" class="profile-sidebar-badge student">student</span>
+
+                            <div
+                                style="width: 100%; border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 0.5rem; text-align: left;">
+                                <p style="font-size: 0.75rem; color: var(--text-light); margin-bottom: 0.25rem;">
+                                    REGISTRY ID</p>
+                                <p id="prof-sidebar-id-p"
+                                    style="font-family: monospace; font-size: 0.8rem; color: var(--text-dark); word-break: break-all; margin-bottom: 1.25rem;">
+                                    ...</p>
+                            </div>
+
+                            <button class="btn btn-danger btn-block btn-small mt-2" id="prof-logout">Secure Sign
+                                Out</button>
+                        </div>
+
+                        <!-- Right Content Column: Editable profile panels & tabs -->
+                        <div class="profile-content-card">
+                            <div class="profile-tabs-header">
+                                <button type="button" class="profile-tab-btn active" data-tab="tab-personal"
+                                    onclick="switchProfileTab(event, 'tab-personal')">👤 Personal Details</button>
+                                <button type="button" class="profile-tab-btn" id="btn-tab-academic"
+                                    data-tab="tab-academic" onclick="switchProfileTab(event, 'tab-academic')">🎓
+                                    Academic Info</button>
+                            </div>
+
+                            <form id="form-profile-update">
+                                <!-- TAB 1: PERSONAL DETAILS -->
+                                <div id="tab-personal" class="profile-tab-content active">
+                                    <div class="profile-form-grid">
+                                        <div class="form-group-full"
+                                            style="background: rgba(0,0,0,0.02); border: 1.5px dashed var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 10px;">
+                                            <span class="profile-input-label">Direct Photo URL</span>
+                                            <input type="text" id="prof-photo-url-input" class="profile-input-field"
+                                                placeholder="https://example.com/my-photo.jpg (or upload on the left)">
+                                            <small
+                                                style="color: var(--text-light); font-size: 0.75rem; margin-top: 4px; display: block;">You
+                                                can paste an external link (e.g. Supabase Storage bucket image link) or
+                                                click the profile picture circle to upload.</small>
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">First Name</span>
+                                            <input type="text" id="prof-first-name" class="profile-input-field"
+                                                placeholder="John">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Last Name</span>
+                                            <input type="text" id="prof-last-name" class="profile-input-field"
+                                                placeholder="Doe">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Gender</span>
+                                            <select id="prof-gender" class="profile-input-field">
+                                                <option value="">Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Birth Date</span>
+                                            <input type="date" id="prof-birth-date" class="profile-input-field">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Phone</span>
+                                            <input type="text" id="prof-phone" class="profile-input-field"
+                                                placeholder="+212 600-000000">
+                                        </div>
+                                        <div class="form-group-full">
+                                            <span class="profile-input-label">Address</span>
+                                            <textarea id="prof-address" class="profile-input-field" rows="2"
+                                                placeholder="Street name, City, ZIP code"></textarea>
+                                        </div>
+                                        <div class="form-group-full">
+                                            <span class="profile-input-label">Biography</span>
+                                            <textarea id="prof-bio" class="profile-input-field" rows="3"
+                                                placeholder="Brief professional description..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- TAB 2: ACADEMIC DETAILS (Role Specific) -->
+                                <div id="tab-academic" class="profile-tab-content">
+                                    <!-- If student -->
+                                    <div id="prof-group-student" class="profile-form-grid hidden">
+                                        <div>
+                                            <span class="profile-input-label">Student ID Code</span>
+                                            <input type="text" id="prof-student-code" class="profile-input-field"
+                                                placeholder="STD-2026-X83">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Parent / Guardian Name</span>
+                                            <input type="text" id="prof-parent-name" class="profile-input-field"
+                                                placeholder="Parent Name">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Parent Phone</span>
+                                            <input type="text" id="prof-parent-phone" class="profile-input-field"
+                                                placeholder="+212 600-000000">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Emergency Contact Phone</span>
+                                            <input type="text" id="prof-emergency-contact" class="profile-input-field"
+                                                placeholder="+212 600-000000">
+                                        </div>
+
+                                        <div class="form-group-full mt-1"
+                                            style="background: var(--background); padding: 1.25rem; border-radius: var(--radius); border-left: 4px solid var(--primary);">
+                                            <h4
+                                                style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--primary);">
+                                                Curriculum Enrollment</h4>
+                                            <p style="font-size: 0.85rem; color: var(--text-dark); margin-bottom: 4px;">
+                                                <strong>Assigned Group:</strong> <span id="prof-acad-group-name"
+                                                    style="font-weight: 600;">Not Assigned</span>
+                                            </p>
+                                            <p style="font-size: 0.85rem; color: var(--text-dark);"><strong>Filiere
+                                                    (Major):</strong> <span id="prof-acad-filiere-name"
+                                                    style="font-weight: 600;">Not Assigned</span></p>
+                                        </div>
+                                    </div>
+
+                                    <!-- If teacher -->
+                                    <div id="prof-group-teacher" class="profile-form-grid hidden">
+                                        <div>
+                                            <span class="profile-input-label">Teacher Registry Code</span>
+                                            <input type="text" id="prof-teacher-code" class="profile-input-field"
+                                                placeholder="TCH-892">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Specialization Area</span>
+                                            <input type="text" id="prof-specialization" class="profile-input-field"
+                                                placeholder="e.g. Machine Learning, Calculus">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Highest Qualification Degree</span>
+                                            <input type="text" id="prof-qualification" class="profile-input-field"
+                                                placeholder="e.g. Ph.D. in Computer Science">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Years of Academic Experience</span>
+                                            <input type="number" id="prof-experience-years" class="profile-input-field"
+                                                min="0" placeholder="5">
+                                        </div>
+
+                                        <div class="form-group-full mt-1"
+                                            style="background: var(--background); padding: 1.25rem; border-radius: var(--radius); border-left: 4px solid var(--secondary);">
+                                            <h4
+                                                style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--primary);">
+                                                Enrolled Groups & Modules</h4>
+                                            <div class="profile-form-grid">
+                                                <div>
+                                                    <span class="profile-input-label">Modules Taught</span>
+                                                    <ul id="prof-teacher-modules-list"
+                                                        style="padding-left: 1.25rem; font-size: 0.85rem; color: var(--text-dark); list-style-type: square;">
+                                                    </ul>
+                                                </div>
+                                                <div>
+                                                    <span class="profile-input-label">Groups Coached</span>
+                                                    <ul id="prof-teacher-groups-list"
+                                                        style="padding-left: 1.25rem; font-size: 0.85rem; color: var(--text-dark); list-style-type: square;">
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- If school -->
+                                    <div id="prof-group-school" class="profile-form-grid hidden">
+                                        <div class="form-group-full">
+                                            <h4
+                                                style="font-size: 1.05rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; color: var(--primary);">
+                                                School Profile Information</h4>
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">School Logo URL</span>
+                                            <input type="text" id="prof-school-logo" class="profile-input-field"
+                                                placeholder="https://example.com/logo.png">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">School Name</span>
+                                            <input type="text" id="prof-school-name" class="profile-input-field"
+                                                placeholder="My School Academy">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Contact Email</span>
+                                            <input type="email" id="prof-school-email" class="profile-input-field"
+                                                placeholder="contact@school.com">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Contact Phone</span>
+                                            <input type="text" id="prof-school-phone" class="profile-input-field"
+                                                placeholder="+212 500-000000">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Official Website</span>
+                                            <input type="url" id="prof-school-website" class="profile-input-field"
+                                                placeholder="https://www.school.com">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">City</span>
+                                            <input type="text" id="prof-school-city" class="profile-input-field"
+                                                placeholder="Casablanca">
+                                        </div>
+                                        <div>
+                                            <span class="profile-input-label">Country</span>
+                                            <input type="text" id="prof-school-country" class="profile-input-field"
+                                                placeholder="Morocco">
+                                        </div>
+                                        <div class="form-group-full">
+                                            <span class="profile-input-label">School Description</span>
+                                            <textarea id="prof-school-desc" class="profile-input-field" rows="3"
+                                                placeholder="Write a short description of the school..."></textarea>
+                                        </div>
+                                        <div class="form-group-full">
+                                            <span class="profile-input-label">Administrative Address</span>
+                                            <textarea id="prof-school-address" class="profile-input-field" rows="2"
+                                                placeholder="Administrative center address..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- TAB 3: STATISTICS OVERVIEW -->
+                                <div id="tab-stats" class="profile-tab-content hidden">
+                                    <p class="text-muted">Overview statistics are available in the Admin Dashboard.</p>
+                                </div>
+
+                                <div
+                                    style="margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: flex-end;">
+                                    <button type="submit" class="btn btn-primary"
+                                        style="display: flex; align-items: center; gap: 8px;">
+                                        <span id="prof-save-spinner" class="spinner hidden"
+                                            style="width:16px; height:16px; border-width:2px; margin-bottom:0; display:inline-block;"></span>
+                                        <span>💾 Save Profile Changes</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-schedule-exam" class="section">
+                    <h2>Schedule Exam</h2>
+                    <p class="text-muted mb-2">Create and manage official exams for your groups.</p>
+
+                    <!-- Add Button -->
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
+                        <button type="button" class="btn btn-primary" onclick="openExamModal()">+ Schedule Exam</button>
+                    </div>
+
+                    <!-- Exams Table -->
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Group</th>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-teacher-exams">
+                                    <tr class="empty-row">
+                                        <td colspan="5"
+                                            style="text-align:center; color:var(--text-muted); padding:2rem;">No exams
+                                            scheduled yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Exam Modal -->
+                <div id="exam-modal" class="loader-container hidden"
+                    style="background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); z-index:9999;">
+                    <div class="card" style="width:95%; max-width:700px; position:relative;">
+                        <button class="btn btn-outline"
+                            style="position:absolute; top:1rem; right:1rem; padding:0.5rem; border-radius:50%; width:35px; height:35px;"
+                            onclick="closeExamModal()">✕</button>
+                        <h3 style="margin-bottom:1rem;">Schedule New Exam</h3>
+                        <form id="form-exam">
+                            <div class="stats-grid mb-1">
+                                <div class="form-group">
+                                    <label>Target Group</label>
+                                    <select id="exam-group" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Module</label>
+                                    <select id="exam-module" required disabled>
+                                        <option value="" disabled selected>Select Module</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="stats-grid mb-1">
+                                <div class="form-group">
+                                    <label>Exam Title</label>
+                                    <input type="text" id="exam-title" required placeholder="e.g. Mid-Term Evaluation">
+                                </div>
+                                <div class="form-group">
+                                    <label>Exam Date</label>
+                                    <input type="datetime-local" id="exam-date" required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label>Description / Instructions</label>
+                                <textarea id="exam-description" rows="4"
+                                    style="width:100%; padding:1rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); color:var(--text-main);"
+                                    placeholder="Describe the exam scope, format, materials allowed..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Schedule Exam</button>
+                        </form>
+                    </div>
+                </div>
+
+                <section id="sec-give-assignment" class="section">
+                    <h2>Assign Homework & Tasks</h2>
+                    <p class="text-muted mb-2">Create new assignments for your groups with specific deadlines.</p>
+
+                    <div style="display:flex; justify-content:flex-end; margin-bottom: 1rem;">
+                        <button type="button" class="btn btn-primary" onclick="openHomeworkModal()">+ Add
+                            Homework</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Statut</th>
+                                        <th>Group</th>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Deadline</th>
+                                        <th>Submissions</th>
+                                        <th>Attachment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-teacher-homework">
+                                    <tr class="empty-row">
+                                        <td colspan="7"
+                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                                            active assignments to track.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="homework-modal" class="loader-container hidden"
+                    style="background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999;">
+                    <div class="card" style="width: 95%; max-width: 800px; position: relative;">
+                        <button class="btn btn-outline"
+                            style="position:absolute; top: 1rem; right: 1rem; padding: 0.5rem; border-radius: 50%; width: 35px; height: 35px;"
+                            onclick="closeHomeworkModal()">✕</button>
+                        <h3 style="margin-bottom: 1rem;">Assign Homework & Tasks</h3>
+                        <form id="form-homework">
+                            <div class="stats-grid mb-1">
+                                <div class="form-group">
+                                    <label>Target Group</label>
+                                    <select id="hw-group" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Module</label>
+                                    <select id="hw-module" required disabled>
+                                        <option value="" disabled selected>Select Module</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="stats-grid mb-1">
+                                <div class="form-group">
+                                    <label>Assignment Title</label>
+                                    <input type="text" id="hw-title" required placeholder="e.g. Final Project Report">
+                                </div>
+                                <div class="form-group">
+                                    <label>Due Date (Deadline)</label>
+                                    <input type="datetime-local" id="hw-deadline" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-1">
+                                <label>Instructions / Requirements</label>
+                                <textarea id="hw-instructions" rows="6"
+                                    style="width:100%; padding:1rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); color:var(--text-main);"
+                                    placeholder="Describe the task and expectations..."></textarea>
+                            </div>
+
+                            <div class="form-group mb-2">
+                                <label>Reference Attachment (Optional)</label>
+                                <div class="resource-selector-group">
+                                    <div class="resource-opt">
+                                        <input type="radio" id="hw-res-link" name="hw-res-type" value="link" checked
+                                            onchange="toggleHwRes('link')">
+                                        <label for="hw-res-link" class="resource-label"><span>🔗 Link</span></label>
+                                    </div>
+                                    <div class="resource-opt">
+                                        <input type="radio" id="hw-res-file" name="hw-res-type" value="file"
+                                            onchange="toggleHwRes('file')">
+                                        <label for="hw-res-file" class="resource-label"><span>📁 File</span></label>
+                                    </div>
+                                </div>
+                                <div id="hw-input-link">
+                                    <input type="url" id="hw-url" placeholder="https://example.com/project-brief">
+                                </div>
+                                <div id="hw-input-file" class="hidden">
+                                    <input type="file" id="hw-file">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Assign to Group</button>
+                        </form>
+                    </div>
+                </div>
+
+                <section id="sec-publish-lesson" class="section">
+                    <h2>Publish Lesson</h2>
+                    <p class="text-muted mb-2">Share educational materials and resources with your students.</p>
+
+                    <!-- Add Button -->
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
+                        <button type="button" class="btn btn-primary" onclick="openLessonModal()">+ Publish
+                            Lesson</button>
+                    </div>
+
+                    <!-- Lessons Table -->
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Group</th>
+                                        <th>Module</th>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-teacher-history">
+                                    <tr class="empty-row">
+                                        <td colspan="5"
+                                            style="text-align:center; color:var(--text-muted); padding:2rem;">No lessons
+                                            published yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lesson Publish Modal -->
+                <div id="lesson-modal" class="loader-container hidden"
+                    style="background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); z-index:9999;">
+                    <div class="card" style="width:95%; max-width:800px; position:relative;">
+                        <button class="btn btn-outline"
+                            style="position:absolute; top:1rem; right:1rem; padding:0.5rem; border-radius:50%; width:35px; height:35px;"
+                            onclick="closeLessonModal()">✕</button>
+                        <h3 style="margin-bottom:1rem;">Publish New Lesson</h3>
+                        <form id="form-publish-lesson">
+                            <div class="stats-grid mb-1">
+                                <div class="form-group">
+                                    <label>Target Group</label>
+                                    <select id="pub-lesson-group" required>
+                                        <option value="" disabled selected>Select Group</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Module / Subject</label>
+                                    <select id="pub-lesson-module" required disabled>
+                                        <option value="" disabled selected>Select Module</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group mb-1">
+                                <label>Lesson Title</label>
+                                <input type="text" id="pub-lesson-title" required
+                                    placeholder="e.g. Advanced JavaScript Patterns">
+                            </div>
+                            <div class="form-group mb-1">
+                                <label>Lesson Content / Instructions</label>
+                                <textarea id="pub-lesson-content" rows="5"
+                                    style="width:100%; padding:1rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); color:var(--text-main);"
+                                    placeholder="Write your lesson content or instructions here..."></textarea>
+                            </div>
+                            <div class="form-group mb-2">
+                                <label>Resource Type</label>
+                                <div class="resource-selector-group">
+                                    <div class="resource-opt">
+                                        <input type="radio" id="res-type-link" name="resource-type" value="link" checked
+                                            onchange="toggleResourceType('link')">
+                                        <label for="res-type-link" class="resource-label"><span
+                                                class="icon">🔗</span><span>External Link</span></label>
+                                    </div>
+                                    <div class="resource-opt">
+                                        <input type="radio" id="res-type-file" name="resource-type" value="file"
+                                            onchange="toggleResourceType('file')">
+                                        <label for="res-type-file" class="resource-label"><span
+                                                class="icon">📁</span><span>Upload File</span></label>
+                                    </div>
+                                </div>
+                                <div id="input-resource-link">
+                                    <input type="url" id="pub-lesson-url"
+                                        placeholder="https://example.com/shared-resource">
+                                </div>
+                                <div id="input-resource-file" class="hidden">
+                                    <input type="file" id="pub-lesson-file">
+                                    <p
+                                        style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; text-align:center;">
+                                        Maximum file size: 10MB</p>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Publish to Students</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lesson Details Modal -->
+                <div id="lesson-details-modal" class="loader-container hidden"
+                    style="background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); z-index:9999;">
+                    <div class="card" style="width:95%; max-width:640px; position:relative;">
+                        <button class="btn btn-outline"
+                            style="position:absolute; top:1rem; right:1rem; padding:0.5rem; border-radius:50%; width:35px; height:35px;"
+                            onclick="closeLessonDetailsModal()">✕</button>
+
+                        <div style="margin-bottom:1rem;">
+                            <span id="ld-group-badge" class="badge badge-pending"
+                                style="margin-bottom:0.5rem; display:inline-block;"></span>
+                            <h3 id="ld-title" style="margin:0.25rem 0 0.1rem;"></h3>
+                            <p id="ld-module" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;"></p>
+                        </div>
+
+                        <div style="border-top:1px solid var(--border); padding-top:1rem; margin-bottom:1rem;">
+                            <p
+                                style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:0.5rem;">
+                                Instructions / Content</p>
+                            <p id="ld-instructions" style="font-size:0.9rem; line-height:1.65; white-space:pre-wrap;">
+                            </p>
+                        </div>
+
+                        <div style="border-top:1px solid var(--border); padding-top:1rem; margin-bottom:1rem;">
+                            <p
+                                style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:0.5rem;">
+                                Resource</p>
+                            <div id="ld-resource"></div>
+                        </div>
+
+                        <div
+                            style="border-top:1px solid var(--border); padding-top:1rem; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--text-muted);">
+                            <span>📅 Created: <strong id="ld-created-at"></strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <section id="sec-analytics" class="section">
+                    <h2>Academic Analytics</h2>
+                    <div id="analytics-stats" class="stats-grid mb-1"></div>
+                </section>
+
+                <section id="sec-ai-planner" class="section">
+
+                    <!-- Page Header -->
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <h2 style="margin:0;">IA Planner</h2>
+                            <p class="text-muted" style="margin-top:0.25rem;">Generate AI-powered course session plans
+                                from your syllabus.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="switchSection('sec-planner-history')"
+                            style="display:flex; align-items:center; gap:8px; font-weight:600;">
+                            🗂 Planning History
+                        </button>
+                    </div>
+
+                    <!-- Step 1: Module Ingestion -->
+                    <div id="planner-creator-card" class="card" style="margin-bottom:1.5rem;">
+                        <div style="margin-bottom:1.25rem;">
+                            <h3 style="margin:0 0 0.25rem;">Step 1 — Module Ingestion</h3>
+                            <p class="text-muted">Select your module, set total hours, upload the syllabus, and pick
+                                session durations.</p>
+                        </div>
+                        <form id="create-session-form">
+                            <!-- Row 1: Module + Total Hours -->
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                                <div class="form-group">
+                                    <label for="planner-module-id">Module</label>
+                                    <select id="planner-module-id" name="module-id" required
+                                        style="width:100%; padding:0.9rem 1rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); font:inherit; color:var(--text-main);">
+                                        <option value="" disabled selected>Loading modules...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="total-hours">Total Hours</label>
+                                    <input type="number" id="total-hours" name="total-hours" min="1" step="1"
+                                        placeholder="e.g. 30" required
+                                        style="width:100%; padding:0.9rem 1rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); font:inherit; color:var(--text-main);">
+                                </div>
+                            </div>
+
+                            <!-- Row 2: File Upload + Durations -->
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                                <div class="form-group">
+                                    <label for="planner-module-file">Upload Syllabus (PDF or TXT)</label>
+                                    <input type="file" id="planner-module-file" name="module-file" accept=".pdf,.txt"
+                                        required
+                                        style="width:100%; padding:0.5rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); font:inherit;">
+                                </div>
+                                <div class="form-group">
+                                    <label>Session Durations <span
+                                            style="font-weight:400; color:var(--text-muted);">(select exactly
+                                            2)</span></label>
+                                    <div
+                                        style="display:flex; gap:10px; flex-wrap:wrap; padding:0.75rem; background:var(--surface-hover); border-radius:var(--radius-md); border:1.5px solid var(--border); min-height:48px; align-items:center;">
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="5" checked> 5h</label>
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="4"> 4h</label>
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="3"> 3h</label>
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="2.5" checked>
+                                            2h30</label>
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="2"> 2h</label>
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="1.5"> 1h30</label>
+                                        <label
+                                            style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:0.85rem;"><input
+                                                type="checkbox" name="allowed-durations" value="1"> 1h</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary"
+                                style="padding:0.85rem 2.5rem; font-size:1rem;">
+                                🚀 Start Ingestion Pipeline
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Step 1b: Ingestion Progress (hidden until started) -->
+                    <div id="planner-ingestion-progress-card" class="card hidden" style="margin-bottom:1.5rem;">
+                        <h3 style="margin:0 0 0.25rem;">Pipeline Status</h3>
+                        <p class="text-muted" style="margin-bottom:1.25rem;">Processing syllabus through chunk-based
+                            ingestion workflow.</p>
+                        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:1.5rem;">
+                            <div id="prog-step-1" class="prog-step text-muted"
+                                style="display:flex; align-items:center; gap:10px; font-size:0.95rem;">🔘
+                                <span>Uploading PDF syllabus</span>
+                            </div>
+                            <div id="prog-step-2" class="prog-step text-muted"
+                                style="display:flex; align-items:center; gap:10px; font-size:0.95rem;">🔘
+                                <span>Extracting raw text</span>
+                            </div>
+                            <div id="prog-step-3" class="prog-step text-muted"
+                                style="display:flex; align-items:center; gap:10px; font-size:0.95rem;">🔘
+                                <span>Splitting text into chunks</span>
+                            </div>
+                            <div id="prog-step-4" class="prog-step text-muted"
+                                style="display:flex; align-items:center; gap:10px; font-size:0.95rem;">🔘
+                                <span>Analyzing syllabus chunk-by-chunk</span>
+                            </div>
+                            <div id="prog-step-5" class="prog-step text-muted"
+                                style="display:flex; align-items:center; gap:10px; font-size:0.95rem;">🔘
+                                <span>Consolidating topics & deduplicating</span>
+                            </div>
+                        </div>
+                        <div
+                            style="background:var(--surface-hover); border:1px solid var(--border); border-radius:var(--radius-md); padding:12px;">
+                            <div
+                                style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:6px;">
+                                <span>Progress</span>
+                                <span id="ingestion-progress-stats">0%</span>
+                            </div>
+                            <div
+                                style="width:100%; height:8px; background:rgba(0,0,0,0.08); border-radius:99px; overflow:hidden;">
+                                <div id="ingestion-progress-bar"
+                                    style="width:0%; height:100%; background:var(--primary); transition:width 0.3s ease;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Curriculum Review (hidden until ingestion done) -->
+                    <div id="planner-curriculum-review-card" class="card hidden" style="margin-bottom:1.5rem;">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:1rem;">
+                            <div>
+                                <h3 style="margin:0 0 0.25rem;">Step 2 — Curriculum Review</h3>
+                                <p class="text-muted">Edit extracted topics before generating the session plan.</p>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button onclick="mergeCheckedTopics()" class="btn btn-outline btn-small"
+                                    style="border-color:var(--primary); color:var(--primary);">🔗 Merge Checked</button>
+                                <button onclick="deleteCheckedTopics()" class="btn btn-outline btn-small"
+                                    style="border-color:var(--danger); color:var(--danger);">🗑 Delete Checked</button>
+                            </div>
+                        </div>
+                        <div
+                            style="border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; margin-bottom:1.25rem;">
+                            <div style="max-height:420px; overflow-y:auto;">
+                                <table class="admin-table" style="font-size:0.85rem;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:40px;"><input type="checkbox" id="check-all-topics"
+                                                    onchange="toggleSelectAllTopics(this)"></th>
+                                            <th>Topic Name</th>
+                                            <th style="width:80px;">Hours</th>
+                                            <th style="width:60px;">Diff</th>
+                                            <th>Prerequisites</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="curriculum-review-tbody">
+                                        <tr>
+                                            <td colspan="5"
+                                                style="text-align:center; color:var(--text-muted); padding:2rem;">No
+                                                topics loaded yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <button onclick="generateSkeletonPlanningSession()" class="btn btn-primary"
+                            style="padding:0.85rem 2rem;">
+                            🗓 Build Skeleton Session Plan
+                        </button>
+                    </div>
+
+                </section>
+
+
+                <!-- ── PLANNER HISTORY PAGE ──────────────────────────────────────── -->
+                <section id="sec-planner-history" class="section">
+                    <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-ai-planner')">← Back to
+                            Planner</button>
+                        <div>
+                            <h2 style="margin:0;">Planning History</h2>
+                            <p class="text-muted" style="margin-top:0.2rem;">All your AI-generated session plans.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Module</th>
+                                        <th>Total Hours</th>
+                                        <th>Validated</th>
+                                        <th>Created At</th>
+                                        <th>Syllabus File</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="planner-history-table">
+                                    <tr class="empty-row">
+                                        <td colspan="6"
+                                            style="text-align:center; color:var(--text-muted); padding:2rem;">No
+                                            planning sessions found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ── PLANNER SESSION DETAIL PAGE ───────────────────────────────── -->
+                <section id="sec-planner-session-detail" class="section">
+
+                    <!-- Header -->
+                    <div
+                        style="display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap; justify-content:space-between;">
+                        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                            <button class="btn btn-outline btn-small" onclick="switchSection('sec-planner-history')">←
+                                Back to History</button>
+                            <div>
+                                <h2 id="detail-module-title" style="margin:0;">Session Plan</h2>
+                                <p id="detail-module-meta" class="text-muted" style="margin-top:0.2rem;"></p>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <div
+                                style="background:var(--surface-hover); border:1px solid var(--border); border-radius:var(--radius-md); padding:8px 16px; min-width:220px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600; margin-bottom:5px;">
+                                    <span>Validation Progress</span>
+                                    <span id="detail-progress-stats">0 / 0</span>
+                                </div>
+                                <div
+                                    style="width:100%; height:6px; background:rgba(0,0,0,0.08); border-radius:99px; overflow:hidden;">
+                                    <div id="detail-progress-bar"
+                                        style="width:0%; height:100%; background:var(--success); transition:width 0.3s ease;">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-small" onclick="window.print()">📄 Export PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Two-column workspace -->
+                    <div style="display:grid; grid-template-columns:300px 1fr; gap:1.5rem; align-items:start;">
+
+                        <!-- Left: Session List -->
+                        <div class="card" style="padding:0; overflow:hidden;">
+                            <div
+                                style="padding:0.85rem 1.25rem; border-bottom:1px solid var(--border); background:var(--surface-hover);">
+                                <h4 style="margin:0; font-size:0.9rem;">Skeleton Session Plan</h4>
+                                <p id="planner-active-module-title" class="text-muted"
+                                    style="font-size:0.78rem; margin-top:0.2rem;"></p>
+                            </div>
+                            <ul id="session-list"
+                                style="list-style:none; margin:0; padding:0.4rem; max-height:65vh; overflow-y:auto;">
+                                <li style="padding:2rem; text-align:center; color:var(--text-muted); font-size:0.9rem;">
+                                    No sessions yet.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Right: Workspace -->
+                        <div class="card" style="min-height:500px;">
+
+                            <!-- Empty state -->
+                            <div id="planner-workspace-empty"
+                                style="min-height:420px; display:flex; flex-direction:column; justify-content:center; align-items:center; color:var(--text-muted); text-align:center; padding:3rem;">
+                                <div style="font-size:3rem; margin-bottom:0.75rem;">📋</div>
+                                <h3>Pedagogical Content Workspace</h3>
+                                <p style="margin-top:0.5rem; max-width:320px; line-height:1.6;">Click any session on the
+                                    left to view or edit its objectives, concepts, activities, and resources.</p>
+                            </div>
+
+                            <!-- Lazy Generate state -->
+                            <div id="planner-workspace-lazy-generate" class="hidden"
+                                style="min-height:420px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:3rem;">
+                                <div style="font-size:3rem; margin-bottom:0.75rem;">🤖</div>
+                                <h3 id="lazy-session-title">Session Content Generator</h3>
+                                <p style="margin-top:0.5rem; max-width:340px; margin-bottom:1.5rem; line-height:1.6;">
+                                    Content not generated yet. Click below to generate on demand.</p>
+                                <button id="btn-lazy-generate" onclick="generateDetailedSessionContent()"
+                                    class="btn btn-primary">✨ Generate Session Content</button>
+                            </div>
+
+                            <!-- Session Content -->
+                            <div id="planner-workspace-content" class="hidden"
+                                style="display:flex; flex-direction:column; gap:1.25rem;">
+
+                                <!-- Content Header -->
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border); padding-bottom:1rem; flex-wrap:wrap; gap:10px;">
+                                    <div>
+                                        <span id="workspace-session-number-badge" class="planner-badge"
+                                            style="box-shadow:none; padding:0.15rem 0.55rem; font-size:0.72rem;">Session
+                                            1</span>
+                                        <h2 id="workspace-session-title" style="margin-top:6px; font-size:1.3rem;"></h2>
+                                        <p id="workspace-session-duration" class="text-muted"
+                                            style="font-size:0.85rem; font-weight:600;"></p>
+                                    </div>
+                                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                        <button id="workspace-btn-validate" class="btn btn-accent btn-small">Validate
+                                            Session</button>
+                                        <button id="workspace-btn-redo" class="btn btn-outline btn-small"
+                                            style="border-color:var(--primary); color:var(--primary);">🤖 Redo
+                                            Seance</button>
+                                    </div>
+                                </div>
+
+                                <!-- Objectives -->
+                                <div
+                                    style="background:rgba(0,0,0,0.01); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                                    <div
+                                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                        <h4 style="font-size:0.9rem; font-weight:700; color:var(--primary); margin:0;">
+                                            🎯 Learning Objectives</h4>
+                                        <button onclick="toggleSectionEdit('objectives')"
+                                            class="btn btn-outline btn-small" style="font-size:0.72rem;">✏ Edit</button>
+                                    </div>
+                                    <div id="view-objectives">
+                                        <ul id="workspace-objectives-list"
+                                            style="padding-left:20px; font-size:0.9rem; line-height:1.7;"></ul>
+                                    </div>
+                                    <div id="edit-objectives" class="hidden">
+                                        <textarea id="input-objectives" rows="4"
+                                            style="width:100%; font:inherit; padding:10px; border-radius:var(--radius-md); border:1px solid var(--border);"></textarea>
+                                        <button onclick="saveSectionEdit('objectives')"
+                                            class="btn btn-primary btn-small mt-1">💾 Save</button>
+                                    </div>
+                                </div>
+
+                                <!-- Concepts -->
+                                <div
+                                    style="background:rgba(0,0,0,0.01); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                                    <div
+                                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                        <h4 style="font-size:0.9rem; font-weight:700; color:var(--primary); margin:0;">
+                                            🧠 Concepts Covered</h4>
+                                        <button onclick="toggleSectionEdit('concepts')"
+                                            class="btn btn-outline btn-small" style="font-size:0.72rem;">✏ Edit</button>
+                                    </div>
+                                    <div id="view-concepts">
+                                        <div id="workspace-concepts-tags"
+                                            style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                                    </div>
+                                    <div id="edit-concepts" class="hidden">
+                                        <input type="text" id="input-concepts"
+                                            style="width:100%; font:inherit; padding:10px; border-radius:var(--radius-md); border:1px solid var(--border);"
+                                            placeholder="Concept A, Concept B">
+                                        <p class="text-muted" style="font-size:0.75rem; margin-top:4px;">Separate with
+                                            commas</p>
+                                        <button onclick="saveSectionEdit('concepts')"
+                                            class="btn btn-primary btn-small mt-1">💾 Save</button>
+                                    </div>
+                                </div>
+
+                                <!-- Activities -->
+                                <div
+                                    style="background:rgba(0,0,0,0.01); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                                    <div
+                                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                        <h4 style="font-size:0.9rem; font-weight:700; color:var(--primary); margin:0;">
+                                            📝 Practical Activities</h4>
+                                        <button onclick="toggleSectionEdit('activities')"
+                                            class="btn btn-outline btn-small" style="font-size:0.72rem;">✏ Edit</button>
+                                    </div>
+                                    <div id="view-activities">
+                                        <ul id="workspace-activities-list"
+                                            style="padding-left:20px; font-size:0.9rem; line-height:1.7;"></ul>
+                                    </div>
+                                    <div id="edit-activities" class="hidden">
+                                        <textarea id="input-activities" rows="4"
+                                            style="width:100%; font:inherit; padding:10px; border-radius:var(--radius-md); border:1px solid var(--border);"
+                                            placeholder="Lecture: Theory (2h)&#10;Exercise: Practice (3h)"></textarea>
+                                        <button onclick="saveSectionEdit('activities')"
+                                            class="btn btn-primary btn-small mt-1">💾 Save</button>
+                                    </div>
+                                </div>
+
+                                <!-- Resources -->
+                                <div
+                                    style="background:rgba(0,0,0,0.01); border:1px solid var(--border); border-radius:var(--radius-md); padding:1rem;">
+                                    <div
+                                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                        <h4 style="font-size:0.9rem; font-weight:700; color:var(--primary); margin:0;">
+                                            📂 Reference Resources</h4>
+                                        <button onclick="toggleSectionEdit('resources')"
+                                            class="btn btn-outline btn-small" style="font-size:0.72rem;">✏ Edit</button>
+                                    </div>
+                                    <div id="view-resources">
+                                        <ul id="workspace-resources-list"
+                                            style="padding-left:20px; font-size:0.9rem; line-height:1.7;"></ul>
+                                    </div>
+                                    <div id="edit-resources" class="hidden">
+                                        <input type="text" id="input-resources"
+                                            style="width:100%; font:inherit; padding:10px; border-radius:var(--radius-md); border:1px solid var(--border);"
+                                            placeholder="Slides, Dataset, Videos">
+                                        <p class="text-muted" style="font-size:0.75rem; margin-top:4px;">Separate with
+                                            commas</p>
+                                        <button onclick="saveSectionEdit('resources')"
+                                            class="btn btn-primary btn-small mt-1">💾 Save</button>
+                                    </div>
+                                </div>
+
+                            </div><!-- /planner-workspace-content -->
+                        </div><!-- /right card -->
+                    </div><!-- /grid -->
+                </section>
+
+
+                <!-- ── REDO MODAL (unchanged) ────────────────────────────────────── -->
+                <div id="planner-redo-modal" class="loader-container hidden"
+                    style="background:rgba(0,0,0,0.6); position:fixed; inset:0; z-index:1100; display:flex; align-items:center; justify-content:center; padding:20px;">
+                    <div class="card" style="width:100%; max-width:480px;">
+                        <h3 style="margin-bottom:0.5rem;">🤖 Redo Seance</h3>
+                        <p class="text-muted" style="margin-bottom:1rem;">Specify what you'd like to improve.</p>
+                        <form id="form-redo-seance" style="display:flex; flex-direction:column; gap:12px;">
+                            <textarea id="input-redo-comment" rows="4"
+                                style="width:100%; padding:10px; border-radius:var(--radius-md); border:1px solid var(--border); font:inherit;"
+                                placeholder="e.g. Add more practical exercises..." required></textarea>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                                <button type="button" onclick="setRedoSuggestion('Add practical exercises')"
+                                    class="btn btn-outline btn-small" style="font-size:0.75rem;">+ Add practical
+                                    exercises</button>
+                                <button type="button" onclick="setRedoSuggestion('Simplify theory')"
+                                    class="btn btn-outline btn-small" style="font-size:0.75rem;">+ Simplify
+                                    theory</button>
+                                <button type="button" onclick="setRedoSuggestion('Add project ideas')"
+                                    class="btn btn-outline btn-small" style="font-size:0.75rem;">+ Add project
+                                    ideas</button>
+                                <button type="button" onclick="setRedoSuggestion('Focus on Python implementation')"
+                                    class="btn btn-outline btn-small" style="font-size:0.75rem;">+ Focus on
+                                    Python</button>
+                            </div>
+                            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                                <button type="button" onclick="closeRedoModal()" class="btn btn-outline">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Regenerate</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <section id="sec-teacher-groups" class="section">
+                    <h2>My Assigned Groups</h2>
+                    <p class="text-muted mb-2">Manage students and modules for your specific classes.</p>
+
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Group Name</th>
+                                        <th>Modules</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-teacher-groups">
+                                    <tr class="empty-row">
+                                        <td colspan="3"
+                                            style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                            No groups assigned yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sec-group-details" class="section">
+
+                    <!-- Back + Title -->
+                    <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-small" onclick="switchSection('sec-teacher-groups')">← Back
+                            to Groups</button>
+                        <div>
+                            <h2 id="view-group-name" style="margin:0;">Group Name</h2>
+                            <p id="view-group-filiere" class="text-muted" style="margin-top:0.2rem;"></p>
+                        </div>
+                    </div>
+
+                    <!-- ① Taught Modules -->
+                    <div class="card" style="margin-bottom:1.5rem;">
+                        <h3 style="margin:0 0 1rem;">Taught Modules</h3>
+                        <div id="view-group-modules" style="display:flex; flex-wrap:wrap; gap:10px;">
+                            <!-- badges injected here -->
+                        </div>
+                    </div>
+
+                    <!-- ② Group Lessons & Content -->
+                    <div class="card" style="margin-bottom:1.5rem;">
+                        <h3 style="margin:0 0 1rem;">Group Lessons &amp; Content</h3>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Lesson Title</th>
+                                        <th>Module</th>
+                                        <th>Content</th>
+                                        <th style="text-align:center;">Resource</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="list-group-lessons">
+                                    <tr class="empty-row">
+                                        <td colspan="4"
+                                            style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                            No lessons published for this group yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ③ Enrolled Students -->
+                    <div class="card">
+                        <h3 style="margin:0 0 1rem;">Enrolled Students</h3>
+                        <div id="view-group-students" style="display:flex; flex-wrap:wrap; gap:12px;">
+                            <!-- student cards injected here -->
+                        </div>
+                    </div>
+
+                </section>
+
+                <section id="sec-resources" class="section">
+                    <h2>Learning Resources</h2>
+                    <p class="text-muted mb-2">Access your course materials, lessons, and study guides.</p>
+                    <div id="list-student-resources" class="list grid-list"></div>
+                </section>
+
+                <section id="sec-students" class="section">
+                    <h2>Registered Students</h2>
+                    <ul id="list-students" class="list grid-list"></ul>
+                </section>
+
+                <section id="sec-analytics" class="section">
+                    <h2>Performance Analytics</h2>
+                    <div class="stats-grid" id="analytics-stats"></div>
+                    <div class="card mt-2">
+                        <h3>Registry Activity</h3>
+                        <ul id="list-analytics-logs" class="list"></ul>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- STUDENT: Homework Submit Modal -->
+    <div id="submit-hw-modal" class="loader-container hidden"
+        style="background: rgba(0,0,0,0.65); backdrop-filter: blur(6px); z-index: 9999;">
+        <div class="card" style="width: 95%; max-width: 500px; position: relative;">
+            <button class="btn btn-outline" onclick="closeSubmitModal()"
+                style="position:absolute; top: 1rem; right: 1rem; padding: 0.5rem; border-radius: 50%; width: 35px; height: 35px;">✕</button>
+            <h3 id="submit-hw-title" style="margin-bottom: 0.5rem;">Submit Homework</h3>
+            <p id="submit-hw-deadline" class="text-muted" style="font-size:0.85rem; margin-bottom: 1.5rem;"></p>
+
+            <div id="submit-hw-already" class="hidden"
+                style="background: var(--surface-hover); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem; border-left: 4px solid var(--success);">
+                <p style="font-weight:600; color: var(--success);">✅ Submission received</p>
+                <p id="submit-hw-existing-link" style="font-size:0.85rem; margin-top:0.5rem;"></p>
+            </div>
+
+            <form id="form-submit-hw" class="stack-form">
+                <input type="hidden" id="submit-hw-id">
+                <div class="form-group">
+                    <label>Attachment Type</label>
+                    <div class="resource-selector-group">
+                        <div class="resource-opt">
+                            <input type="radio" id="shw-type-file" name="shw-type" value="file" checked
+                                onchange="toggleSubmitType('file')">
+                            <label for="shw-type-file" class="resource-label"><span>📁 Upload File</span></label>
+                        </div>
+                        <div class="resource-opt">
+                            <input type="radio" id="shw-type-link" name="shw-type" value="link"
+                                onchange="toggleSubmitType('link')">
+                            <label for="shw-type-link" class="resource-label"><span>🔗 Link / URL</span></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" id="shw-file-group">
+                    <label>File</label>
+                    <input type="file" id="shw-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.rar,.jpg,.png">
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">Max 10MB. PDF, Word, PPT,
+                        ZIP, Images accepted.</p>
+                </div>
+                <div class="form-group hidden" id="shw-link-group">
+                    <label>Link / URL</label>
+                    <input type="url" id="shw-link" placeholder="https://drive.google.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Comment (optional)</label>
+                    <textarea id="shw-comment" rows="3"
+                        style="width:100%; padding:0.8rem; border-radius:var(--radius-md); border:1.5px solid var(--border); background:var(--surface); color:var(--text-main);"
+                        placeholder="Any note for your teacher..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">📤 Send Submission</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TEACHER: View Submissions Modal -->
+    <div id="view-submissions-modal" class="loader-container hidden"
+        style="background: rgba(0,0,0,0.65); backdrop-filter: blur(6px); z-index: 9999;">
+        <div class="card" style="width: 95%; max-width: 600px; max-height: 85vh; overflow-y: auto; position: relative;">
+            <button class="btn btn-outline" onclick="closeSubmissionsModal()"
+                style="position:absolute; top: 1rem; right: 1rem; padding: 0.5rem; border-radius: 50%; width: 35px; height: 35px;">✕</button>
+            <h3 id="view-sub-hw-title" style="margin-bottom:0.25rem;">Submissions</h3>
+            <p id="view-sub-hw-meta" class="text-muted" style="font-size:0.85rem; margin-bottom:1.5rem;"></p>
+            <div id="view-sub-count" style="margin-bottom:1.5rem;"></div>
+            <ul id="list-submissions" class="list"></ul>
+        </div>
+    </div>
+
+    <script src="js/utils.js?v=2"></script>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/dashboard.js?v=2"></script>
+    <script>
+        // Theme Toggle Persistence Logic
+        const toggle = document.getElementById('theme-toggle');
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (toggle) toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+
+        if (toggle) {
+            toggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+    </script>
+</body>
+
+</html>
